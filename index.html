@@ -68,7 +68,7 @@ section {
     padding: 60px 7%;
 }
 
-h3.title {
+.title {
     font-size: 45px;
     margin-bottom: 30px;
 }
@@ -79,7 +79,7 @@ h3.title {
     gap: 25px;
 }
 
-.photo {
+.photo, .video-card {
     background: #fff;
     padding: 15px;
     border-bottom: 6px solid #244d3b;
@@ -98,6 +98,24 @@ h3.title {
     max-height: 600px;
     object-fit: contain;
     background: #e5e2d9;
+}
+
+.video-card {
+    grid-column: span 2;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    background: #000;
+    max-height: 650px;
+}
+
+.video-link {
+    display: block;
+    margin-top: 15px;
+    color: #244d3b;
+    font-weight: bold;
 }
 
 .bio {
@@ -121,8 +139,16 @@ footer {
         grid-template-columns: 1fr;
     }
 
+    .video-card {
+        grid-column: span 1;
+    }
+
     header h1 {
         font-size: 32px;
+    }
+
+    .title {
+        font-size: 35px;
     }
 }
 </style>
@@ -175,6 +201,22 @@ footer {
             <div class="filename">IMG-20261228-WA0008.jpg</div>
             <img src="images/IMG-20261228-WA0008.jpg"
                  alt="Алан с медалью и дипломом">
+        </div>
+
+        <div class="video-card">
+            <div class="filename">VID-20261228-WA0010.mp4</div>
+
+            <video controls playsinline preload="metadata">
+                <source src="./images/VID-20261228-WA0010.mp4"
+                        type="video/mp4">
+                Браузер не поддерживает воспроизведение видео.
+            </video>
+
+            <a class="video-link"
+               href="./images/VID-20261228-WA0010.mp4"
+               target="_blank">
+                Открыть видео отдельно
+            </a>
         </div>
 
     </div>
