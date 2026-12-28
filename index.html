@@ -274,7 +274,7 @@ a {
     background: var(--paper);
     border: 1px solid var(--border);
     padding: 12px;
-    transition: transform .25s, box-shadow .25s;
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .photo:hover, .video-card:hover {
@@ -355,6 +355,38 @@ footer {
     color: var(--muted);
     font-size: 13px;
     font-weight: 600;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(14px);
+    transition:
+        opacity .65s ease,
+        filter .65s ease,
+        transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.visible {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 /* MOBILE */
@@ -469,7 +501,6 @@ footer {
         </div>
 
         <div class="infobox">
-
             <div class="infobox-title">
                 Алан Тынжанов
             </div>
@@ -495,7 +526,6 @@ footer {
                 <div class="info-label">Интересы</div>
                 <div>Спорт, развитие</div>
             </div>
-
         </div>
 
         <p>
@@ -511,9 +541,7 @@ footer {
         </p>
 
         <div class="contents">
-
             <h3>Содержание</h3>
-
             <ol>
                 <li><a href="#history">История</a></li>
                 <li><a href="#sport">Спортивный путь</a></li>
@@ -521,7 +549,6 @@ footer {
                 <li><a href="#video">Видеоматериалы</a></li>
                 <li><a href="#about">О проекте</a></li>
             </ol>
-
         </div>
 
         <h2 id="history">История</h2>
@@ -604,7 +631,6 @@ footer {
             <video controls playsinline preload="metadata">
                 <source src="./images/VID-20261228-WA0010.mp4"
                         type="video/mp4">
-
                 Браузер не поддерживает воспроизведение видео.
             </video>
 
@@ -634,7 +660,6 @@ footer {
 
         <div class="rightbox">
             <h3>Об этой странице</h3>
-
             <p>Персональная спортивная энциклопедия.</p>
             <p>Стиль: энциклопедический</p>
             <p>Тема: спорт</p>
@@ -642,7 +667,6 @@ footer {
 
         <div class="rightbox">
             <h3>Разделы</h3>
-
             <p>
                 Биография
                 <br><br>
@@ -663,6 +687,48 @@ footer {
     <br>
     Спортивная история и личная энциклопедия.
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(`
+        .infobox,
+        .contents,
+        article h2,
+        article p,
+        .notice,
+        .photo,
+        .video-card,
+        .rightbox
+    `);
+
+    if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !("IntersectionObserver" in window)
+    ) {
+        return;
+    }
+
+    elements.forEach(element => {
+        element.classList.add("reveal");
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+    });
+
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+});
+</script>
 
 </body>
 </html>
